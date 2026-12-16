@@ -1,0 +1,37 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+
+# Python environments, bytecode, test/build artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local databases, uploads, runtime state, and logs
+data/
+**/uploads/
+*.db
+*.db-shm
+*.db-wal
+.runtime/
+*.log
+*.pid
+
+# Node.js and frontend build output
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local editor and operating-system files
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --surface: #111629;
+  --surface-raised: #151b30;
+  --line: rgba(159, 170, 214, 0.12);
+  --muted: #858da9;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: #080a12;
+}
+
+body {
+  @apply text-slate-200 antialiased;
+  font-feature-settings: "ss01" on, "cv11" on;
+  background-image:
+    radial-gradient(900px 520px at 72% -18%, rgba(83, 91, 207, 0.18), transparent 62%),
+    radial-gradient(700px 520px at -18% 55%, rgba(37, 79, 151, 0.1), transparent 65%),
+    #080a12;
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.4);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(156, 164, 205, 0.24) transparent;
+}
+
+input,
+textarea,
+select {
+  @apply rounded-xl border border-white/10 bg-ink-900/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-accent/60 focus:ring-2 focus:ring-accent/20;
+}
+
+select {
+  @apply pr-8;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  @apply outline-none ring-2 ring-accent/60 ring-offset-2 ring-offset-ink-950;
+}
+
+.surface-card {
+  background: linear-gradient(145deg, rgba(20, 26, 47, 0.94), rgba(15, 20, 36, 0.9));
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.eyebrow {
+  color: #a7aec9;
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

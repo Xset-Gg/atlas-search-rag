@@ -1,0 +1,13 @@
+{
+  "name": "enterprise-rag",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise search (RAG) for uploaded documents. Use start.ps1 on Windows 11.",
+  "scripts": {
+    "start": "powershell -NoProfile -ExecutionPolicy Bypass -File start.ps1",
+    "stop": "powershell -NoProfile -ExecutionPolicy Bypass -File stop.ps1",
+    "test:backend": "cd backend && python -m pytest -q tests",
+    "typecheck": "cd frontend && npx tsc --noEmit",
+    "build": "cd frontend && npm run build"
+  }
+}

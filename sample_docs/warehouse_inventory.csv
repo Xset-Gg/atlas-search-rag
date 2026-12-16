@@ -1,0 +1,9 @@
+sku,product_name,category,warehouse,quantity_on_hand,reorder_point,unit_cost_usd
+NW-1001,Industrial pallet jack,Equipment,Doha Central,42,10,310.00
+NW-1002,Cold storage thermal liner,Packaging,Doha Central,1280,400,4.75
+NW-1003,Forklift battery 48V,Equipment,Al Wakra,6,4,2150.00
+NW-1004,Pharma transport cooler,Cold chain,Al Wakra,58,25,189.90
+NW-1005,Barcode scanner handheld,Electronics,Doha Central,19,15,465.00
+NW-1006,Stretch wrap roll,Packaging,Mesaieed,310,120,12.40
+NW-1007,Temperature logger,Cold chain,Mesaieed,92,50,58.00
+NW-1008,Safety harness set,Safety,Doha Central,27,20,96.50

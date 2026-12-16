@@ -1,0 +1,16 @@
+Cold Chain Handling Policy
+
+Scope
+This policy applies to all pharmaceutical and food products transported in temperature-controlled containers by Northwind Logistics.
+
+Temperature requirements
+Pharmaceutical products must be stored between 2 and 8 degrees Celsius. Frozen food must remain at or below minus 18 degrees Celsius. Every container must carry an active temperature logger that records readings at least every 15 minutes.
+
+Excursion response
+If a temperature reading leaves the approved range for more than 30 consecutive minutes, the driver must notify the dispatch center immediately. Dispatch then places the shipment on hold and opens an excursion record. Products exposed to temperatures outside the range for more than 2 hours must be quarantined until quality assurance completes a stability review.
+
+Pre-cooling
+Vehicles must be pre-cooled to the target temperature at least 60 minutes before loading. Loading bays must not stay open for more than 10 minutes during transfer to protect the cold chain.
+
+Documentation
+Each shipment requires a signed temperature history report, delivered with the proof-of-delivery form. Reports must be retained for seven years in the document management system.
