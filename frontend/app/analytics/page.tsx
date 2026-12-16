@@ -31,7 +31,7 @@ const tooltipStyle = {
   fontSize: 12,
   color: "#e2e8f0",
 };
-const PIE_COLORS = ["#6366f1", "#22d3ee", "#f59e0b", "#f43f5e", "#34d399"];
+const PIE_COLORS = ["#a78bfa", "#60a5fa", "#22d3ee", "#f59e0b", "#34d399"];
 
 export default function AnalyticsPage() {
   const [days, setDays] = useState<(typeof RANGES)[number]>(30);
@@ -160,8 +160,8 @@ export default function AnalyticsPage() {
                   <AreaChart data={chartData} margin={{ left: -10, right: 10, top: 10 }}>
                     <defs>
                       <linearGradient id="analyticsFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#22d3ee" stopOpacity={0.35} />
-                        <stop offset="100%" stopColor="#22d3ee" stopOpacity={0} />
+                        <stop offset="0%" stopColor="#a78bfa" stopOpacity={0.38} />
+                        <stop offset="100%" stopColor="#a78bfa" stopOpacity={0} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid stroke="rgba(255,255,255,0.05)" vertical={false} />
@@ -169,7 +169,7 @@ export default function AnalyticsPage() {
                     <YAxis allowDecimals={false} tick={{ fill: "#64748b", fontSize: 11 }} tickLine={false} axisLine={false} />
                     <Tooltip contentStyle={tooltipStyle} />
                     <Legend wrapperStyle={{ fontSize: 12, color: "#94a3b8" }} />
-                    <Area type="monotone" dataKey="queries" name="Queries" stroke="#22d3ee" fill="url(#analyticsFill)" strokeWidth={2} />
+                    <Area type="monotone" dataKey="queries" name="Queries" stroke="#a78bfa" fill="url(#analyticsFill)" strokeWidth={2} />
                     <Area type="monotone" dataKey="refused" name="Refused" stroke="#f43f5e" fill="transparent" strokeWidth={1.5} />
                   </AreaChart>
                 </ResponsiveContainer>

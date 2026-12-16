@@ -6,8 +6,10 @@
   color-scheme: dark;
   --surface: #111629;
   --surface-raised: #151b30;
-  --line: rgba(159, 170, 214, 0.12);
+  --line: rgba(159, 170, 214, 0.11);
   --muted: #858da9;
+  --violet: #9c7cff;
+  --blue: #70a5ff;
 }
 
 html,
@@ -20,9 +22,12 @@ body {
   @apply text-slate-200 antialiased;
   font-feature-settings: "ss01" on, "cv11" on;
   background-image:
-    radial-gradient(900px 520px at 72% -18%, rgba(83, 91, 207, 0.18), transparent 62%),
-    radial-gradient(700px 520px at -18% 55%, rgba(37, 79, 151, 0.1), transparent 65%),
+    radial-gradient(950px 620px at 80% -20%, rgba(100, 79, 218, 0.18), transparent 62%),
+    radial-gradient(850px 600px at 0% 50%, rgba(37, 79, 151, 0.1), transparent 68%),
+    linear-gradient(rgba(141, 153, 207, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(141, 153, 207, 0.018) 1px, transparent 1px),
     #080a12;
+  background-size: auto, auto, 52px 52px, 52px 52px, auto;
   background-attachment: fixed;
 }
 
@@ -38,7 +43,7 @@ body {
 input,
 textarea,
 select {
-  @apply rounded-xl border border-white/10 bg-ink-900/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-accent/60 focus:ring-2 focus:ring-accent/20;
+  @apply rounded-xl border border-white/[0.09] bg-[#0b0f1c]/85 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-accent/60 focus:ring-2 focus:ring-accent/20;
 }
 
 select {
@@ -62,9 +67,62 @@ select:focus-visible {
 }
 
 .surface-card {
-  background: linear-gradient(145deg, rgba(20, 26, 47, 0.94), rgba(15, 20, 36, 0.9));
+  background: linear-gradient(145deg, rgba(20, 26, 47, 0.94), rgba(12, 16, 29, 0.96));
   border: 1px solid var(--line);
-  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  transition: border-color 220ms ease, box-shadow 220ms ease, background 220ms ease, transform 220ms ease;
+}
+
+.surface-card:hover {
+  border-color: rgba(157, 139, 247, 0.2);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+.panel-surface {
+  background: linear-gradient(145deg, rgba(20, 26, 47, 0.91), rgba(12, 16, 29, 0.95));
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.panel-surface:hover {
+  border-color: rgba(157, 139, 247, 0.18);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.ambient-orb {
+  animation: ambient-drift 12s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.ambient-orb-slow {
+  animation: ambient-drift 18s ease-in-out -5s infinite alternate-reverse;
+  will-change: transform;
+}
+
+.signal-pulse {
+  animation: signal-pulse 2.4s ease-in-out infinite;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.035) 20%, rgba(255, 255, 255, 0.085) 38%, rgba(255, 255, 255, 0.035) 56%);
+  background-size: 220% 100%;
+  animation: shimmer 1.7s ease-in-out infinite;
+}
+
+@keyframes ambient-drift {
+  from { transform: translate3d(-12px, -10px, 0) scale(0.96); }
+  to { transform: translate3d(20px, 16px, 0) scale(1.06); }
+}
+
+@keyframes signal-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(134, 239, 172, 0.22); opacity: 1; }
+  50% { box-shadow: 0 0 0 5px rgba(134, 239, 172, 0); opacity: 0.78; }
+}
+
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
 }
 
 .eyebrow {
@@ -83,5 +141,11 @@ select:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .ambient-orb,
+  .ambient-orb-slow,
+  .signal-pulse,
+  .skeleton-shimmer {
+    animation: none !important;
   }
 }

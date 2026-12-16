@@ -142,20 +142,21 @@ export default function ChatPage() {
     <div className="mx-auto max-w-[1480px] space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="eyebrow">Grounded answers · cited sources</p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-white">AI Search</h1>
-          <p className="mt-1 text-sm text-slate-400">Ask questions across your indexed documents and explore the evidence.</p>
+          <p className="eyebrow flex items-center gap-2"><span className="h-px w-5 bg-gradient-to-r from-violet-300 to-blue-300" /> GROUNDED ANSWERS <span className="text-slate-700">/</span> CITED SOURCES</p>
+          <h1 className="mt-2 text-[2rem] font-semibold tracking-[-0.05em] text-white">AI Search<span className="text-violet-200">.</span></h1>
+          <p className="mt-1 text-sm text-slate-400">Ask across your library, then inspect the source passages behind each answer.</p>
         </div>
-        <Link href="/search" className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3 py-2 text-xs text-slate-300 transition hover:border-violet-300/20 hover:text-white"><Search className="h-3.5 w-3.5" /> Passage search <ArrowUpRight className="h-3 w-3" /></Link>
+        <Link href="/search" className="group inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3 py-2.5 text-xs text-slate-300 transition hover:border-violet-300/20 hover:bg-violet-300/[0.04] hover:text-white"><Search className="h-3.5 w-3.5 text-violet-200" /> Passage search <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Link>
       </div>
-      <div className="grid gap-4 lg:h-[calc(100vh-13rem)] lg:grid-cols-[260px_1fr]">
-      <Panel className="surface-card flex min-h-[200px] flex-col overflow-hidden rounded-[20px] lg:min-h-0">
+      <div className="grid gap-4 lg:h-[calc(100vh-13.5rem)] lg:grid-cols-[280px_1fr]">
+      <Panel className="surface-card flex min-h-[200px] flex-col overflow-hidden rounded-[22px] lg:min-h-0">
         <div className="border-b border-white/[0.06] p-4">
           <Button variant="primary" className="w-full" onClick={startNew}>
             <MessageSquarePlus className="h-4 w-4" /> New conversation
           </Button>
         </div>
         <div className="flex-1 overflow-y-auto p-2">
+          <p className="eyebrow px-3 pb-2 pt-2">RECENT THREADS</p>
           {conversations.loading && !conversations.data && <LoadingState label="Loading…" />}
           {conversations.error && !conversations.data && (
             <div className="p-2">
@@ -165,18 +166,18 @@ export default function ChatPage() {
           {list.length === 0 && conversations.data && (
             <p className="px-3 py-8 text-center text-xs text-slate-500">Your conversation history is saved here.</p>
           )}
-          <ul className="space-y-1">
+          <motion.ul layout className="space-y-1">
             {list.map((conversation) => {
               const active = conversation.id === activeId;
               return (
-                <li key={conversation.id} className="group relative">
+                <motion.li layout key={conversation.id} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} className="group relative">
                   <button
                     onClick={() => setActiveId(conversation.id)}
                     className={`w-full rounded-xl px-3 py-2.5 text-left transition ${
-                      active ? "bg-white/[0.07] text-white ring-1 ring-white/10" : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-200"
+                      active ? "bg-gradient-to-r from-violet-300/[0.11] to-indigo-300/[0.04] text-white ring-1 ring-violet-200/[0.12]" : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-200"
                     }`}
                   >
-                    <p className="truncate text-sm">{conversation.title}</p>
+                    <p className="truncate text-[13px]">{conversation.title}</p>
                     <p className="mt-0.5 text-[11px] text-slate-500">
                       {conversation.message_count} message(s) · {formatDateTime(conversation.updated_at)}
                     </p>
@@ -188,15 +189,16 @@ export default function ChatPage() {
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
-                </li>
+                </motion.li>
               );
             })}
-          </ul>
+          </motion.ul>
         </div>
       </Panel>
 
-      <Panel className="surface-card flex min-h-[520px] flex-col overflow-hidden rounded-[20px]">
-        <div className="flex-1 space-y-5 overflow-y-auto p-5">
+      <Panel className="surface-card relative flex min-h-[520px] flex-col overflow-hidden rounded-[22px]">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-violet-300/[0.025] to-transparent" />
+        <div className="relative flex-1 space-y-5 overflow-y-auto p-5 sm:p-7">
           {!activeId && messages.length === 0 && (
             <EmptyState
               icon={Bot}
@@ -208,7 +210,7 @@ export default function ChatPage() {
                     <button
                       key={suggestion}
                       onClick={() => send(suggestion)}
-                      className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-slate-300 transition hover:border-accent/40 hover:text-white"
+                      className="rounded-full border border-white/[0.09] bg-white/[0.025] px-3 py-1.5 text-xs text-slate-300 transition hover:-translate-y-0.5 hover:border-violet-200/30 hover:bg-violet-300/[0.05] hover:text-white"
                     >
                       {suggestion}
                     </button>
@@ -234,8 +236,8 @@ export default function ChatPage() {
                   <div
                     className={`rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                       message.role === "user"
-                        ? "bg-accent-gradient text-white shadow-glow"
-                        : "border border-white/[0.07] bg-white/[0.03] text-slate-200"
+                        ? "bg-gradient-to-br from-violet-500 to-indigo-500 text-white shadow-[0_12px_35px_rgba(114,83,231,0.2)]"
+                          : "border border-white/[0.075] bg-gradient-to-br from-white/[0.045] to-white/[0.02] text-slate-200"
                     }`}
                   >
                     <p className="whitespace-pre-line">{message.content}</p>
@@ -279,14 +281,14 @@ export default function ChatPage() {
           <div ref={endRef} />
         </div>
 
-        <div className="border-t border-white/[0.06] p-4">
+        <div className="border-t border-white/[0.07] bg-[#090d18]/50 p-4 sm:p-5">
           {historyError && <p className="mb-2 text-xs text-amber-300">{historyError}</p>}
           {sendError && (
             <div className="mb-3">
               <ErrorState message={sendError} onRetry={() => setSendError(null)} />
             </div>
           )}
-          <div className="flex items-end gap-3">
+          <div className="flex items-end gap-3 rounded-2xl border border-white/[0.09] bg-black/20 p-2 transition focus-within:border-violet-200/25 focus-within:shadow-[0_0_0_3px_rgba(156,124,255,0.06)]">
             <textarea
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
@@ -294,7 +296,7 @@ export default function ChatPage() {
               rows={2}
               maxLength={2000}
               placeholder="Ask a question about your documents… (Enter to send, Shift+Enter for a new line)"
-              className="min-h-[52px] flex-1 resize-none"
+              className="min-h-[52px] flex-1 resize-none !border-0 !bg-transparent !shadow-none focus:!ring-0"
               aria-label="Message"
               disabled={pendingQuestion !== null}
             />

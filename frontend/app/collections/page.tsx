@@ -1,6 +1,7 @@
 "use client";
 
 
+import { AnimatePresence, motion } from "framer-motion";
 import { FolderKanban, FolderPlus, Plus, Trash2, X } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { Button, EmptyState, ErrorState, LoadingState, Panel, SectionTitle } from "@/components/ui";
@@ -94,10 +95,12 @@ export default function CollectionsPage() {
       </div>
       {storageError && <ErrorState message={storageError} onRetry={() => window.location.reload()} />}
 
-      <Panel className="surface-card rounded-[22px] p-5 sm:p-6">
+      <Panel className="surface-card relative overflow-hidden rounded-[22px] p-5 sm:p-6">
+        <div className="pointer-events-none absolute -right-14 -top-20 h-52 w-52 rounded-full bg-violet-300/[0.065] blur-[70px]" />
         <div className="mb-4 flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-violet-300/15 bg-violet-300/[0.07] text-violet-200"><FolderPlus className="h-4 w-4" /></div>
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-300/15 bg-violet-300/[0.07] text-violet-200"><FolderPlus className="h-4 w-4" /></div>
           <div>
+            <p className="eyebrow mb-1">CURATE YOUR SOURCES</p>
             <h2 className="text-sm font-semibold text-white">Create a collection</h2>
             <p className="mt-1 text-xs text-slate-500">Start a focused group for a project, topic, or team.</p>
           </div>
@@ -114,31 +117,33 @@ export default function CollectionsPage() {
           <EmptyState icon={FolderKanban} title="No collections yet" description="Create your first collection above, then add documents from your library." />
         </Panel>
       ) : (
-        <div className="grid gap-4 xl:grid-cols-2">
-          {collections.map((collection) => {
+        <motion.div layout className="grid gap-4 xl:grid-cols-2">
+          <AnimatePresence mode="popLayout">
+          {collections.map((collection, index) => {
             const memberDocuments = collection.documentIds.map(findDocument).filter((document): document is DocumentRow => document !== undefined);
             const availableDocuments = documentRows.filter((document) => !collection.documentIds.includes(document.id));
             return (
-              <Panel key={collection.id} className="surface-card overflow-hidden rounded-[22px]">
-                <div className="flex items-start gap-3 border-b border-white/[0.06] p-5">
+              <motion.div key={collection.id} layout initial={{ opacity: 0, y: 18, scale: 0.985 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.32, delay: index * 0.055 }} whileHover={{ y: -3 }}>
+              <Panel className="surface-card h-full overflow-hidden rounded-[22px]">
+                <div className="flex items-start gap-3 border-b border-white/[0.06] bg-gradient-to-r from-violet-300/[0.035] to-transparent p-5">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-violet-300/15 bg-violet-300/[0.07] text-violet-200"><FolderKanban className="h-4 w-4" /></div>
                   <div className="min-w-0 flex-1">
                     <h2 className="truncate text-sm font-semibold text-white">{collection.name}</h2>
-                    <p className="mt-1 text-xs text-slate-500">{collection.description || "No description"} <span className="px-1">·</span> Created {formatDateTime(collection.createdAt)}</p>
+                    <p className="mt-1 truncate text-xs text-slate-500">{collection.description || "No description"} <span className="px-1">·</span> Created {formatDateTime(collection.createdAt)}</p>
                   </div>
                   <button onClick={() => save(collections.filter((item) => item.id !== collection.id))} aria-label={`Delete ${collection.name}`} title="Delete collection" className="rounded-lg p-2 text-slate-500 transition hover:bg-rose-400/10 hover:text-rose-200"><Trash2 className="h-4 w-4" /></button>
                 </div>
-                <div className="space-y-3 p-5">
+                <div className="flex flex-col space-y-3 p-5">
                   {documents.loading && !documents.data ? <LoadingState label="Loading library…" /> : documents.error && !documents.data ? <ErrorState message={documents.error} onRetry={documents.refresh} /> : (
                     <>
                       {memberDocuments.length ? (
                         <ul className="space-y-2">
-                          {memberDocuments.map((document) => (
-                            <li key={document.id} className="flex items-center gap-3 rounded-xl border border-white/[0.055] bg-white/[0.02] px-3 py-2.5">
+                          {memberDocuments.map((document, documentIndex) => (
+                            <motion.li key={document.id} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: documentIndex * 0.035 }} className="flex items-center gap-3 rounded-xl border border-white/[0.055] bg-white/[0.02] px-3 py-2.5 transition hover:border-violet-200/15 hover:bg-white/[0.035]">
                               <span className="w-9 shrink-0 rounded-md bg-violet-300/[0.07] px-1.5 py-1 text-center font-mono text-[9px] uppercase text-violet-200">{document.file_type}</span>
                               <span className="min-w-0 flex-1 truncate text-xs text-slate-300" title={document.filename}>{document.filename}</span>
                               <button onClick={() => removeDocument(collection, document.id)} aria-label={`Remove ${document.filename}`} title="Remove from collection" className="rounded-md p-1 text-slate-500 hover:bg-white/5 hover:text-white"><X className="h-3.5 w-3.5" /></button>
-                            </li>
+                            </motion.li>
                           ))}
                         </ul>
                       ) : <p className="py-3 text-center text-xs text-slate-500">No sources in this collection yet.</p>}
@@ -155,9 +160,11 @@ export default function CollectionsPage() {
                   <p className="border-t border-white/[0.05] pt-3 text-[11px] text-slate-500">{memberDocuments.length} source{memberDocuments.length === 1 ? "" : "s"} · browser-local</p>
                 </div>
               </Panel>
+              </motion.div>
             );
           })}
-        </div>
+          </AnimatePresence>
+        </motion.div>
       )}
     </div>
   );

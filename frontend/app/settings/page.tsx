@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { Activity, Cpu, Database, ExternalLink, Gauge, Info, Server, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { ErrorState, Panel, SectionTitle, Skeleton } from "@/components/ui";
@@ -27,14 +28,14 @@ export default function SettingsPage() {
               </div>
               <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/15 bg-emerald-300/[0.06] px-3 py-1.5 text-xs text-emerald-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />{config.status} · v{config.version}</span>
             </div>
-            <div className="grid gap-5 p-5 sm:grid-cols-2 sm:p-6">
+            <motion.div initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06 } } }} className="grid gap-5 p-5 sm:grid-cols-2 sm:p-6">
               <Setting label="API endpoint" value={API_BASE} icon={Server} />
               <Setting label="Embedding engine" value={config.embedding.active} icon={Cpu} />
               <Setting label="Reranker" value={config.reranker.active} icon={Gauge} />
               <Setting label="Answer mode" value={config.answer_modes.llm ? `AI model · ${config.answer_modes.llm_model ?? "configured"}` : "Local extractive"} icon={Database} />
               <Setting label="Maximum upload size" value={`${config.limits.max_upload_mb} MB per file`} icon={Info} />
               <Setting label="Supported file types" value={config.limits.allowed_extensions.join(", ").toUpperCase()} icon={ShieldCheck} />
-            </div>
+            </motion.div>
           </Panel>
 
           {(config.embedding.fallback_reason || config.reranker.fallback_reason) && (
@@ -66,12 +67,12 @@ export default function SettingsPage() {
 
 function Setting({ label, value, icon: Icon }: { label: string; value: string; icon: typeof Server }) {
   return (
-    <div className="flex min-w-0 items-start gap-3">
-      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
+    <motion.div variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }} className="group flex min-w-0 items-start gap-3 rounded-xl border border-white/[0.055] bg-white/[0.015] p-3.5 transition hover:border-violet-200/[0.14] hover:bg-violet-200/[0.025]">
+      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-violet-200" />
       <div className="min-w-0">
         <p className="text-[11px] text-slate-500">{label}</p>
         <p className="mt-1 break-words text-sm text-slate-200">{value || "Not reported"}</p>
       </div>
-    </div>
+    </motion.div>
   );
 }

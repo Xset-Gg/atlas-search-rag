@@ -89,11 +89,14 @@ export default function DocumentsPage() {
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
-        animate={{ scale: dragging ? 1.01 : 1 }}
-        className={`relative rounded-2xl border-2 border-dashed p-8 text-center transition ${
-          dragging ? "border-accent bg-accent/10" : "border-white/10 bg-ink-850/60 hover:border-white/20"
+        animate={{ scale: dragging ? 1.012 : 1, borderColor: dragging ? "rgba(182,154,255,0.8)" : "rgba(255,255,255,0.12)" }}
+        transition={{ type: "spring", stiffness: 280, damping: 22 }}
+        className={`group relative isolate overflow-hidden rounded-[24px] border border-dashed bg-[linear-gradient(145deg,rgba(17,22,41,0.82),rgba(12,16,29,0.88))] p-8 text-center transition ${
+          dragging ? "shadow-[0_0_0_4px_rgba(182,154,255,0.08),0_24px_70px_rgba(94,71,190,0.2)]" : "hover:border-violet-200/30 hover:shadow-[0_24px_70px_rgba(0,0,0,0.2)]"
         }`}
       >
+        <div className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ backgroundImage: "radial-gradient(circle at 50% 0%, rgba(139,92,246,.13), transparent 56%)" }} />
+        <div className="absolute right-5 top-5 hidden items-center gap-1.5 rounded-full border border-white/[0.07] bg-black/10 px-2.5 py-1 text-[9px] uppercase tracking-[0.13em] text-slate-500 sm:flex"><span className="h-1 w-1 rounded-full bg-violet-300" />Secure local indexing</div>
         <input
           id="file-input"
           type="file"
@@ -106,11 +109,13 @@ export default function DocumentsPage() {
             event.target.value = "";
           }}
         />
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-gradient shadow-glow">
-          {uploading ? <Loader2 className="h-5 w-5 animate-spin text-white" /> : <CloudUpload className="h-5 w-5 text-white" />}
-        </div>
-        <p className="mt-4 text-sm font-medium text-white">{uploading ? "Uploading…" : "Drag files here or choose them from your computer"}</p>
-        <p className="mt-1 text-xs text-slate-500">PDF, DOCX, TXT, CSV · up to 25 MB each · up to 20 files at once</p>
+        <motion.div whileHover={uploading ? undefined : { y: -4, rotate: -3 }} transition={{ type: "spring", stiffness: 280, damping: 16 }} className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-[18px] border border-violet-200/20 bg-gradient-to-br from-violet-300/20 via-indigo-300/10 to-sky-300/10 text-violet-100 shadow-[0_14px_38px_rgba(112,83,220,0.22)]">
+          <span className="absolute inset-[-5px] rounded-[22px] border border-violet-200/[0.08]" />
+          {uploading ? <Loader2 className="h-5 w-5 animate-spin text-white" /> : <CloudUpload className="h-5 w-5 text-violet-100" />}
+        </motion.div>
+        <p className="eyebrow mt-5">ADD TO YOUR KNOWLEDGE BASE</p>
+        <p className="mt-2 text-base font-medium tracking-tight text-white">{uploading ? "Uploading your documents…" : "Drop your sources. Start discovering."}</p>
+        <p className="mt-1 text-xs text-slate-500">PDF, DOCX, TXT, or CSV <span className="px-1.5 text-slate-700">/</span> up to 25 MB per file <span className="px-1.5 text-slate-700">/</span> 20 files per upload</p>
         <label htmlFor="file-input" className="mt-5 inline-block">
           <span className={`inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white/[0.06] px-4 py-2 text-sm font-medium text-white ring-1 ring-white/10 hover:bg-white/[0.1] ${uploading ? "pointer-events-none opacity-50" : ""}`}>
             Choose files
@@ -187,8 +192,8 @@ export default function DocumentsPage() {
 
         {filteredRows.length > 0 && view === "grid" && (
           <div className="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-3">
-            {filteredRows.map((doc) => (
-              <article key={doc.id} className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 transition hover:border-violet-300/20 hover:bg-white/[0.035]">
+            {filteredRows.map((doc, index) => (
+              <motion.article key={doc.id} layout initial={{ opacity: 0, y: 12, scale: 0.985 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.98 }} transition={{ duration: 0.28, delay: index * 0.035 }} whileHover={{ y: -4 }} className="group rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 transition-colors hover:border-violet-300/20 hover:bg-white/[0.035] hover:shadow-[0_18px_45px_rgba(0,0,0,0.22)]">
                 <div className="flex items-start justify-between gap-3">
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-300/10 bg-violet-400/[0.07] font-mono text-[10px] font-semibold uppercase text-violet-200">{doc.file_type}</span>
                   <StatusPill status={doc.status} />
@@ -212,7 +217,7 @@ export default function DocumentsPage() {
                     <Button variant="ghost" onClick={() => setConfirmId(null)}>Cancel</Button>
                   </div>
                 )}
-              </article>
+              </motion.article>
             ))}
           </div>
         )}
@@ -232,8 +237,8 @@ export default function DocumentsPage() {
                 </tr>
               </thead>
               <tbody>
-                {filteredRows.map((doc) => (
-                  <tr key={doc.id} className="border-b border-white/[0.04] transition hover:bg-white/[0.02]">
+                {filteredRows.map((doc, index) => (
+                  <motion.tr key={doc.id} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.24, delay: index * 0.025 }} className="border-b border-white/[0.04] transition hover:bg-white/[0.025]">
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-3">
                         <span className="rounded-lg bg-white/[0.05] px-2 py-1 font-mono text-[11px] uppercase text-accent-soft ring-1 ring-white/10">
@@ -282,7 +287,7 @@ export default function DocumentsPage() {
                         )}
                       </div>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>

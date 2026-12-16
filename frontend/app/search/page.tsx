@@ -55,18 +55,22 @@ export default function SearchPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <SectionTitle title="Search" subtitle="Find passages across every indexed document. Results show each scoring signal." />
+    <div className="mx-auto max-w-[1320px] space-y-6">
+      <SectionTitle title="Passage search" subtitle="Search your indexed sources with hybrid, keyword, or semantic retrieval—and inspect why each passage ranked." />
 
-      <Panel className="p-5">
+      <Panel className="surface-card overflow-hidden rounded-[22px] p-5 sm:p-6">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <div><p className="eyebrow mb-1">RETRIEVAL WORKBENCH</p><p className="text-xs text-slate-500">Choose a search strategy and relevance depth.</p></div>
+          <span className="hidden items-center gap-1.5 rounded-full border border-sky-300/10 bg-sky-300/[0.035] px-2.5 py-1 text-[10px] text-sky-100/70 sm:inline-flex"><span className="h-1 w-1 rounded-full bg-sky-200" /> LIVE INDEX</span>
+        </div>
         <form onSubmit={submit} className="flex flex-col gap-3 lg:flex-row">
           <div className="relative flex-1">
-            <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-violet-200/70" />
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search your documents, e.g. “reorder point for forklift battery”"
-              className="w-full pl-10"
+              className="w-full !rounded-xl !border-white/[0.09] !bg-[#090d18]/65 !py-3 !pl-11"
               maxLength={1000}
               aria-label="Search query"
             />
@@ -91,10 +95,10 @@ export default function SearchPage() {
             </Button>
           </div>
         </form>
-        <p className="mt-3 flex items-center gap-2 text-xs text-slate-500">
-          <SlidersHorizontal className="h-3.5 w-3.5" />
-          {MODES.find((m) => m.value === mode)?.hint}
-        </p>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.055] pt-3">
+          <p className="flex items-center gap-2 text-xs text-slate-500"><SlidersHorizontal className="h-3.5 w-3.5 text-violet-200/70" />{MODES.find((m) => m.value === mode)?.hint}</p>
+          <span className="font-mono text-[9px] tracking-[0.12em] text-slate-600">BM25 + DENSE + RRF</span>
+        </div>
       </Panel>
 
       {error && <ErrorState message={error} onRetry={() => submit()} />}
@@ -109,16 +113,16 @@ export default function SearchPage() {
       )}
 
       {!loading && response && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500">
-            <span>
-              {response.results.length} result(s) for “{submittedQuery}”
-            </span>
-            <span>Latency {formatMs(response.latency_ms)}</span>
-            <span>Candidates scored {response.candidates}</span>
-            <span title={response.embedder}>Embeddings {response.embedder}</span>
-            <span title={response.reranker}>Reranker {response.reranker}</span>
-            <span>Relevance threshold {response.min_relevance}</span>
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.065] bg-white/[0.018] px-4 py-3">
+            <div className="min-w-0"><p className="eyebrow mb-1">SEARCH RESULTS</p><p className="truncate text-sm text-slate-200">{response.results.length} passage{response.results.length === 1 ? "" : "s"} <span className="text-slate-500">for</span> <span className="text-violet-100">“{submittedQuery}”</span></p></div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] text-slate-500">
+              <span><strong className="font-medium text-slate-300">{formatMs(response.latency_ms)}</strong> latency</span>
+              <span><strong className="font-medium text-slate-300">{response.candidates}</strong> candidates</span>
+              <span title={response.embedder}><strong className="font-medium text-slate-300">{response.embedder}</strong> embedder</span>
+              <span title={response.reranker}><strong className="font-medium text-slate-300">{response.reranker}</strong> reranker</span>
+              <span><strong className="font-medium text-slate-300">{response.min_relevance.toFixed(2)}</strong> relevance gate</span>
+            </div>
           </div>
 
           {response.refused && (
@@ -143,15 +147,15 @@ export default function SearchPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.04 }}
               >
-                <Panel className="group p-5 transition hover:border-accent/30">
+                <Panel className="surface-card group overflow-hidden rounded-[20px] p-5 transition hover:-translate-y-0.5 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/[0.06] text-xs font-semibold text-slate-300 ring-1 ring-white/10">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-violet-200/[0.13] bg-gradient-to-br from-violet-300/[0.12] to-blue-300/[0.06] font-mono text-xs font-semibold text-violet-100">
                         {hit.rank}
                       </span>
                       <div>
                         <p className="text-sm font-medium text-white">{hit.filename}</p>
-                        <p className="text-xs text-slate-500">
+                        <p className="mt-0.5 text-[10px] uppercase tracking-[0.1em] text-slate-500">
                           {pageLabel(hit.page)} · chunk {hit.chunk_index + 1}
                         </p>
                       </div>
@@ -163,7 +167,7 @@ export default function SearchPage() {
                       <ScoreChip label="rrf" value={hit.scores.rrf.toFixed(4)} />
                     </div>
                   </div>
-                  <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-slate-300">
+                  <p className="mt-5 border-l border-violet-300/20 pl-4 whitespace-pre-line text-[13px] leading-[1.8] text-slate-300">
                     {highlightSegments(hit.snippet, submittedQuery).map((segment, i) =>
                       segment.match ? (
                         <mark key={i} className="rounded bg-amber-300/25 px-0.5 text-amber-100">

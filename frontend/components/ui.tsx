@@ -7,7 +7,7 @@ import type { DocumentStatus } from "@/lib/types";
 
 export function Panel({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`rounded-2xl border border-white/[0.07] bg-ink-850/80 shadow-[0_1px_0_0_rgba(255,255,255,0.03)_inset] backdrop-blur-xl ${className}`}>
+    <div className={`panel-surface relative rounded-2xl backdrop-blur-xl ${className}`}>
       {children}
     </div>
   );
@@ -15,13 +15,20 @@ export function Panel({ children, className = "" }: { children: ReactNode; class
 
 export function SectionTitle({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <motion.div
+      className="relative mb-7 flex flex-col gap-4 border-b border-white/[0.055] pb-5 sm:flex-row sm:items-end sm:justify-between"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+    >
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-white">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-slate-400">{subtitle}</p>}
+        <p className="eyebrow mb-2 flex items-center gap-2"><span className="h-px w-5 bg-gradient-to-r from-violet-300 to-blue-300" /> Atlas research workspace</p>
+        <h1 className="text-[1.8rem] font-semibold tracking-[-0.045em] text-white sm:text-[2.15rem]">{title}</h1>
+        {subtitle && <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-400">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
-    </div>
+      <span className="pointer-events-none absolute bottom-[-1px] left-0 h-px w-24 bg-gradient-to-r from-violet-300/70 via-blue-300/35 to-transparent" />
+    </motion.div>
   );
 }
 
@@ -52,7 +59,9 @@ export function Button({
 }) {
   return (
     <motion.button
+      whileHover={disabled ? undefined : { y: -1, scale: 1.015 }}
       whileTap={{ scale: disabled ? 1 : 0.97 }}
+      transition={{ type: "spring", stiffness: 430, damping: 26 }}
       type={type}
       title={title}
       disabled={disabled}
@@ -108,7 +117,7 @@ export function ProgressBar({ value }: { value: number }) {
 }
 
 export function Skeleton({ className = "" }: { className?: string }) {
-  return <div className={`animate-pulse rounded-xl bg-white/[0.05] ${className}`} />;
+  return <div className={`skeleton-shimmer rounded-xl ${className}`} />;
 }
 
 export function LoadingState({ label = "Loading…" }: { label?: string }) {
@@ -134,6 +143,7 @@ export function EmptyState({
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: "easeOut" }}
       className="flex flex-col items-center justify-center px-6 py-14 text-center"
     >
       <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.05] ring-1 ring-white/10">
